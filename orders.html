@@ -1,256 +1,93 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="2w">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Orders &amp; Tiered Referral Rewards | CC Motocrafts &amp; CarS CareS</title>
-<meta name="description" content="Recover your CC Motocrafts Booking ID, 4-Digit Delivery OTP, live service status, 8 pickup/delivery photos, and tiered referral discounts (5%, 10%, 35%).">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Bookings &amp; 11-Stage Live Tracking | CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler</title>
 <link rel="icon" href="icon-192.png" type="image/png">
-<script>
-(function(){
-  try {
-    var p = new URLSearchParams(location.search);
-    if (p.get('dispatch')) { location.replace('partner-proof.html' + location.search); return; }
-    var qm = (p.get('mode') || p.get('service') || '').toLowerCase();
-    var m = (qm === '4w' || qm === 'car') ? '4w' : (qm === '2w' || qm === 'bike') ? '2w' : (localStorage.getItem('cc_active_mode') === '4w' ? '4w' : '2w');
-    document.documentElement.dataset.mode = m;
-    localStorage.setItem('cc_active_mode', m);
-  } catch(e) { document.documentElement.dataset.mode = '2w'; }
-})();
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57JRWFN3');</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18345537681"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18345537681');</script>
-<script src="ads-config.js" defer></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": ["AutoRepair", "MotorcycleRepair"],
-  "name": "CC Motocrafts AI Engine Labs & CarS CareS — Multi-Brand Bike & Car Service Center",
-  "url": "index.html",
-  "logo": "index.htmlicon-512.png",
-  "image": ["index.htmlbay-2w-1.webp", "index.htmlbay-4w-1.webp"],
-  "telephone": "+91-8333084261",
-  "email": "info@ccmotocrafts.in",
-  "priceRange": "₹499 - ₹4499",
-  "description": "Govt-registered (MSME UDYAM-TS-02-0387659) Hyderabad multi-brand doorstep Bike Service (100cc-2500cc Petrol) & Car Service (800cc-6500cc Petrol/Diesel/CNG/Hybrid; EVs excluded) with 4-photo pickup proof, WhatsApp estimate approval, final QC inspection, 4-digit Delivery OTP, 30-Day Workmanship Guarantee, and 1-Year Engine Overhaul Warranty.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Master Head Office &amp; AI Engine Lab, Alkapur Township &amp; Puppalguda, Hyderabad - 500089",
-    "addressLocality": "Hyderabad",
-    "addressRegion": "Telangana",
-    "postalCode": "500028",
-    "addressCountry": "IN"
-  },
-  "areaServed": ["500028","500089","500075","500032","500081","500084","500033","500034","500008","500048","500052","500019","500049","500072","Hyderabad","Telangana"],
-  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "428"},
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Multi-Brand Bike Service & Car Service",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Two-Wheeler Bike Service (100cc-2500cc Petrol) — Fixed Labour from ₹499, 30-Day Workmanship Guarantee & 1-Year Engine Overhaul Warranty"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Four-Wheeler Car Service (800cc-6500cc Petrol/Diesel/CNG/Hybrid) — Fixed Labour from ₹1,499, 30-Day Workmanship Guarantee & 1-Year Engine Overhaul Warranty"}}
-    ]
-  }
-}
-</script>
+<link rel="manifest" href="manifest.json">
 <style>
-:root {
-  --bg: #090D16; --surface: #111827; --surface2: #172033;
-  --border: rgba(255,255,255,0.10); --text: #F3F6FB; --muted: #9AA8BE;
-  --cyan: #00E5FF; --gold: #FFB300; --green: #22C55E; --radius: 12px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-body { overflow-x: hidden; line-height: 1.45; background: var(--bg); color: var(--text); width: 100%; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--cyan); text-decoration: none; }
-.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-.topbar { position: sticky; top: 0; z-index: 120; background: rgba(9,13,22,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 190px; }
-.brand img { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(0,229,255,0.35); object-fit: cover; flex-shrink: 0; }
-.brand-text { min-width: 0; }
-.brand-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-sub { font-size: 10px; color: var(--cyan); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; }
-.mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: #0D1424; border: 1px solid rgba(0,229,255,0.4); border-radius: 999px; padding: 2px; gap: 2px; }
-.mode-btn { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-html[data-mode="2w"] .mode-btn[data-set-mode="2w"],
-html[data-mode="4w"] .mode-btn[data-set-mode="4w"] { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #06101B; }
-.hdr-cta { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-.menu-btn { width: 34px; height: 34px; border-radius: 9px; background: var(--surface2); border: 1px solid rgba(0,229,255,0.4); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.menu-drawer { display: none; position: absolute; right: 0; top: 44px; width: 290px; background: #0F172A; border: 1px solid rgba(0,229,255,0.45); border-radius: 12px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.65); z-index: 200; }
-.menu-drawer.open { display: flex; flex-direction: column; gap: 4px; }
-.menu-drawer a { padding: 9px 11px; border-radius: 8px; color: #E2E8F0; font-size: 13px; font-weight: 700; display: block; }
-.menu-drawer a:hover { background: rgba(0,229,255,0.12); color: var(--cyan); }
-section { padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.btn-cyan { background: linear-gradient(135deg, var(--cyan), #00B8D4); color: #04101B; width: 100%; }
-.btn-gold { background: linear-gradient(135deg, var(--gold), #F59E0B); color: #161002; }
-.btn-green { background: var(--green); color: #052E16; }
-.btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-label { font-size: 11.5px; font-weight: 700; color: #CBD5E1; display: block; margin-bottom: 3px; }
-input, select, textarea { width: 100%; background: #0A101D; color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 9px 10px; font-size: 13.5px; font-family: inherit; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
-.status-msg { font-size: 12px; margin-top: 6px; min-height: 16px; color: var(--cyan); font-weight: 700; }
-.pill { font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 7px; background: var(--surface2); border: 1px solid var(--border); color: #E2E8F0; display: inline-block; }
-.pill.no-ev { border-color: rgba(239,68,68,0.45); color: #FCA5A5; }
-.sec-head { margin-bottom: 12px; }
-.sec-head h1, .sec-head h2 { font-size: clamp(18px, 2.3vw, 25px); font-weight: 900; }
-.sec-head p { color: var(--muted); font-size: 13px; margin-top: 3px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
-th { background: #0D1424; color: var(--gold); font-weight: 800; }
-footer { background: #060910; border-top: 1px solid var(--border); padding: 18px 0 26px; font-size: 12.5px; color: var(--muted); }
-.mobile-dock { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: rgba(9,13,22,0.97); border-top: 1px solid rgba(0,229,255,0.3); padding: 7px 10px; gap: 7px; grid-template-columns: 1.1fr 1fr 1fr; }
-.mobile-dock a { text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 800; text-decoration: none; }
-body.kb-open .mobile-dock { display: none !important; }
-@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } .mobile-dock { display: grid; } footer { padding-bottom: 76px; } }
-.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
-.photo-slot { background: #0A101D; border: 1px solid var(--border); border-radius: 8px; aspect-ratio: 4/3; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); }
-.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
-.tier-card { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 11px; text-align: center; }
-.tier-card.unlocked { border-color: var(--green); background: rgba(34,197,94,0.12); }
-@media (max-width: 600px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
-
-html[data-mode="2w"] .only-4w { display: none !important; }
-html[data-mode="4w"] .only-2w { display: none !important; }
-.topbar-inner { gap: 6px; padding: 6px 0; }
-.brand { flex: 1 1 150px; }
-.topbar-right { gap: 5px; flex-wrap: nowrap; }
-@media (max-width: 720px) {
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 6px; }
-  .topbar-right { justify-content: space-between; width: 100%; overflow-x: auto; }
-  .mode-btn { padding: 5px 8px; font-size: 11px; }
-  .hdr-cta { padding: 5px 8px; font-size: 11px; }
-  .resp-table thead { display: none; }
-  .resp-table, .resp-table tbody, .resp-table tr, .resp-table td { display: block; width: 100%; }
-  .resp-table tr { background: #0A101D; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-  .resp-table td { border: 0; padding: 4px 0; font-size: 13px; }
-  .resp-table td:last-child { padding-top: 8px; }
-  .resp-table td:last-child a { width: 100%; }
-}
-
-
-.menu-drawer { position: fixed !important; right: 12px !important; top: 58px !important; width: 290px; max-width: calc(100vw - 24px); z-index: 9999 !important; }
-@media (max-width: 720px) {
-  .menu-drawer { top: 96px !important; }
-}
-.hero-urgent-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.hero-urgent-cta a { padding: 12px 10px; border-radius: 11px; font-size: 13.5px; font-weight: 900; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
-@media (max-width: 480px) { .hero-urgent-cta { grid-template-columns: 1fr; } }
-
-
-input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
-input[type="checkbox"] {
-  -webkit-appearance: checkbox !important;
-  appearance: auto !important;
-  accent-color: #00E5FF;
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  cursor: pointer;
-  border: 2px solid #00E5FF;
-  border-radius: 5px;
-  background: #0F172A;
-}
-.consent-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  min-height: 48px;
-  border-radius: 10px;
-  background: #0F172A;
-  border: 1.5px solid rgba(0,229,255,0.55);
-  font-size: 12.5px;
-  color: #F3F6FB;
-  cursor: pointer;
-  user-select: none;
-}
-input[type="date"] { min-height: 40px; }
-.ios-pwa-bar { display: none; background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,179,0,0.14)); border-bottom: 1px solid rgba(0,229,255,0.4); padding: 8px 14px; font-size: 12px; color: #E2E8F0; align-items: center; justify-content: space-between; gap: 8px; }
-.ios-pwa-bar.show { display: flex; }
-
+  :root { --bg:#070B14; --card:#101726; --card2:#0A101D; --border:rgba(255,255,255,.14); --text:#F1F5F9; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#F59E0B; --green:#22C55E; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:72px; }
+  .container { max-width:860px; margin:0 auto; padding:0 14px; }
+  header { position:sticky; top:0; z-index:90; background:rgba(7,11,20,.95); border-bottom:1px solid var(--border); padding:10px 0; }
+  .nav-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:8px; text-decoration:none; color:#fff; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  .nav-links { display:flex; gap:7px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 13px; border-radius:10px; font-weight:800; font-size:13px; border:none; cursor:pointer; text-decoration:none; min-height:40px; }
+  .btn-cyan { background:var(--cyan); color:#04111D; }
+  .btn-gold { background:var(--gold); color:#111827; }
+  .btn-green { background:#16A34A; color:#fff; }
+  .btn-outline { background:rgba(255,255,255,.06); color:#fff; border:1px solid var(--border); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:14px; }
+  h1 { font-size:21px; color:#F59E0B; margin-bottom:6px; }
+  label { display:block; font-size:12.5px; font-weight:700; color:#CBD5E1; margin:10px 0 4px; }
+  input { width:100%; background:var(--card2); color:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 12px; font-size:14px; min-height:44px; }
+  .stage-list { list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:7px; }
+  .stage-item { padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card2); font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+  .stage-done { border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.12); color:#BBF7D0; font-weight:700; }
+  .stage-now { border-color:rgba(0,229,255,.55); background:rgba(0,229,255,.14); color:#fff; font-weight:800; }
+  .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-top:10px; }
+  .meta-box { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:9px; font-size:12.5px; }
+  .meta-box small { display:block; color:var(--muted); font-size:11px; }
+  .sticky-bar { position:fixed; bottom:0; left:0; right:0; z-index:95; background:rgba(7,11,20,.96); border-top:1px solid var(--border); padding:8px 10px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:18px 0; margin-top:14px; border-top:1px solid var(--border); }
 </style>
-<link rel="canonical" href="index.htmlorders.html">
-
-<style>
-.stage-timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-.st-item { background: #0A101D; border: 1px solid rgba(255,255,255,0.10); border-radius: 9px; padding: 8px 10px; font-size: 12px; color: #9AA8BE; display: flex; align-items: center; gap: 7px; font-weight: 700; }
-.st-item.done { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.12); color: #86EFAC; }
-.st-item.current { border-color: #00E5FF; background: rgba(0,229,255,0.15); color: #00E5FF; }
-@media (max-width: 600px) { .stage-timeline { grid-template-columns: 1fr; } }
-</style>
-
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRWFN3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div id="iosPwaBar" class="ios-pwa-bar">
-  <span>📲 <strong>Install CC Motocrafts App on iPhone:</strong> Tap <strong>Share (⬆️)</strong> → <strong>Add to Home Screen</strong></span>
-  <button type="button" id="closeIosPwa" style="background:transparent;border:0;color:#fff;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
-</div>
-<header class="topbar">
-  <div class="container topbar-inner">
+<header>
+  <div class="container nav-row">
     <a href="index.html" class="brand">
-      <img src="index.htmllogo-2w.webp" alt="CC Motocrafts Logo" width="36" height="36">
-      <div class="brand-text">
-        <div class="brand-title">CC Motocrafts AI Engine Labs</div>
-        <div class="brand-sub">Unified 2W Bike &amp; 4W Car Service • Hyderabad</div>
-      </div>
+      <img src="icon-192.png" alt="CC Motocrafts">
+      <div><strong style="font-size:14px;">CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler</strong><div style="font-size:11px;color:var(--muted);">cars.ccmotocrafts.in</div></div>
     </a>
-    <div class="topbar-right">
-      <div class="mode-switch" role="tablist">
-        <button type="button" class="mode-btn" data-set-mode="2w" role="tab">🏍️ 2W Bike</button>
-        <button type="button" class="mode-btn" data-set-mode="4w" role="tab">🚗 4W Car</button>
-      </div>
-      <button type="button" id="installAppBtn" class="hdr-cta" style="background:rgba(0,229,255,0.16);color:#00E5FF;border:1px solid rgba(0,229,255,0.45);">📲 App</button>
-      <a class="hdr-cta" href="tel:+918333084261" style="background:var(--surface2);color:#fff;border:1px solid var(--border);">📞 Call</a>
-      <a id="waTopBtn" class="hdr-cta" href="https://api.whatsapp.com/send?phone=918333084261" target="_blank" rel="noopener" style="background:var(--green);color:#052E16;">💬 WA</a>
-      <button type="button" id="menuToggleBtn" class="menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">⋮</button>
+    <div class="nav-links">
+      <a href="index.html" class="btn btn-outline">🏠 Home</a>
+      <a href="index.html#rates" class="btn btn-outline">📋 Rates</a>
+      <a href="reviews.html" class="btn btn-gold">⭐ Reviews</a>
+      <a href="policy.html" class="btn btn-outline">🛡️ Policy</a>
     </div>
   </div>
 </header>
-<nav id="menuDrawer" class="menu-drawer" aria-label="Main Navigation">
-  <a href="index.html">1. Home &amp; Express Booking</a>
-  <a href="orders.html">2. My Orders &amp; Tracking</a>
-  
-  <a href="car-service.html">4. Four-Wheeler (4W) Car Service &amp; Rates</a>
-  <a href="portfolio.html">5. Real Workshop Gallery</a>
-  <a href="reviews.html">6. Verified Reviews &amp; Feedback</a>
-  <a href="policy.html">7. Legal Terms, Warranty &amp; Zero-Overcharge Policy</a>
-  <a href="genuine-parts.html">8. Genuine Spare Parts Policy</a>
-</nav>
-<main>
-  <section style="border-top:0;">
-    <div class="container">
-      <div class="sec-head">
-        <h1>Track Your Service Status &amp; Live 11-Stage Progress</h1>
-        <p>Live status powered directly by CC Motocrafts Supabase records. Enter your Booking ID and registered 10-digit Mobile Number (or open your personal tracking link) to view your authorized booking only.</p>
-      </div>
-      <div class="card" style="margin-bottom:14px;">
-        <form id="trackForm" class="grid-2" style="gap:8px;" novalidate>
-          <div><label for="tBid">Booking ID *</label><input id="tBid" type="text" required placeholder="e.g. CCM-2W-4821"></div>
-          <div><label for="tPhone">Registered 10-Digit Mobile (or Tracking Token)</label><input id="tPhone" type="text" placeholder="10-digit mobile number"></div>
-          <div style="grid-column:1/-1;"><button type="submit" class="btn btn-gold" style="width:100%;">Load Live Service Status</button></div>
-        </form>
-        <div id="trackMsg" class="status-msg"></div>
-      </div>
-      <div id="trackResult"></div>
+
+<main class="container">
+  <div class="card">
+    <h1>Track Your 4W Service Status &amp; 11-Stage Live Progress</h1>
+    <p style="font-size:13px;color:var(--muted);">Enter your Booking ID and registered 10-digit mobile number to view your live service stage directly from our database.</p>
+    <form id="trackForm" novalidate>
+      <label for="tBid">Booking ID *</label>
+      <input id="tBid" type="text" placeholder="e.g. CCS-4W-4821">
+      <label for="tPhone">Registered 10-Digit Mobile (or Tracking Token) *</label>
+      <input id="tPhone" type="tel" placeholder="10-digit mobile number">
+      <button type="submit" id="trackBtn" class="btn btn-gold" style="width:100%;margin-top:12px;font-size:14.5px;min-height:46px;">Load Live Service Status</button>
+    </form>
+    <div id="trackMsg" style="margin-top:10px;font-size:13px;font-weight:700;"></div>
+    <div id="trackResult" style="display:none;margin-top:12px;">
+      <div class="meta-grid" id="metaGrid"></div>
+      <ul class="stage-list" id="stageList"></ul>
+      <div id="deliveredReviewCta" style="display:none;margin-top:14px;padding:12px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.38);"></div>
     </div>
-  </section>
+  </div>
 </main>
+
+<footer>
+  <div class="container">
+    <p style="color:#E2E8F0;font-weight:700;margin-bottom:4px;">CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler • Alkapur Township &amp; Puppalguda, Hyderabad - 500089 • MSME: UDYAM-TS-02-0387659</p>
+    <p style="margin-bottom:4px;">Booking Helpline &amp; WhatsApp: <a href="tel:+918333084261" style="color:#00E5FF;">+91 8333084261</a> • <a href="policy.html" style="color:#00E5FF;">A-to-Z Policy &amp; Terms</a> • <a href="reviews.html" style="color:#00E5FF;">Verified Reviews</a></p>
+    <p style="color:#FDE68A;font-weight:700;">For Customer Complaints, Corporate Proposals &amp; Advertising Enquiries Only: <a href="mailto:info@ccmotocrafts.in" style="color:#00E5FF;">info@ccmotocrafts.in</a></p>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a href="index.html#book" class="btn btn-gold">⚡ Book Now</a>
+  <a href="tel:+918333084261" class="btn btn-outline">📞 Call</a>
+  <a href="https://api.whatsapp.com/send?phone=918333084261&text=Hi%20CC%20Motocrafts%2C%20I%20want%20to%20check%20my%20booking%20status." target="_blank" rel="noopener" class="btn btn-green">💬 WhatsApp</a>
+</div>
+
 <script>
 (function(){
-  'use strict';
   var SB_URL = 'https://mnwrebfyappibbnrkjct.supabase.co';
   var SB_KEY = 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0';
   var STAGES = [
@@ -267,246 +104,86 @@ input[type="date"] { min-height: 40px; }
     'Delivered Successfully'
   ];
 
-  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
-  function stageIndex(statusStr) {
-    var s = String(statusStr || '').toLowerCase();
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sbHeaders() {
+    var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+    if (SB_KEY.indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + SB_KEY;
+    return h;
+  }
+
+  function resolveStageIdx(status) {
+    var s = String(status || '').toLowerCase();
     if (s.indexOf('delivered') !== -1) return 10;
     if (s.indexOf('ready') !== -1) return 9;
     if (s.indexOf('quality') !== -1 || s.indexOf('qc') !== -1) return 8;
-    if (s.indexOf('progress') !== -1 || s.indexOf('repair') !== -1) return 7;
-    if (s.indexOf('approval') !== -1 || s.indexOf('approved') !== -1) return 6;
-    if (s.indexOf('estimate') !== -1) return 5;
-    if (s.indexOf('inspection') !== -1 || s.indexOf('diagnosis') !== -1) return 4;
+    if (s.indexOf('progress') !== -1 || s.indexOf('work') !== -1) return 7;
+    if (s.indexOf('approv') !== -1) return 6;
+    if (s.indexOf('estimate') !== -1 || s.indexOf('quote') !== -1) return 5;
+    if (s.indexOf('inspect') !== -1 || s.indexOf('diagnos') !== -1) return 4;
     if (s.indexOf('picked') !== -1 || s.indexOf('received') !== -1 && s.indexOf('vehicle') !== -1) return 3;
-    if (s.indexOf('scheduled') !== -1 || s.indexOf('assigned') !== -1) return 2;
-    if (s.indexOf('confirmed') !== -1) return 1;
+    if (s.indexOf('schedul') !== -1 || s.indexOf('dispatch') !== -1) return 2;
+    if (s.indexOf('confirm') !== -1) return 1;
     return 0;
   }
 
-  async function loadTrack(bid, authVal, tokenVal) {
+  async function doLookup(bid, phone) {
     var msg = document.getElementById('trackMsg');
-    var out = document.getElementById('trackResult');
-    msg.style.color = '#00E5FF'; msg.textContent = 'Fetching live backend status...';
-    out.innerHTML = '';
+    var resBox = document.getElementById('trackResult');
+    bid = String(bid || '').trim().toUpperCase();
+    phone = String(phone || '').trim();
+    if (!bid || !phone) { msg.style.color = '#FCA5A5'; msg.textContent = '❌ Please enter both Booking ID and Registered Mobile Number.'; return; }
+    msg.style.color = '#00E5FF'; msg.textContent = '⏳ Loading live status...';
     try {
+      var digits = phone.replace(/[^0-9]/g, '').slice(-10);
       var r = await fetch(SB_URL + '/rest/v1/rpc/get_authorized_booking_tracking', {
         method: 'POST',
-        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_booking_number: bid, p_phone: authVal || '', p_track_token: tokenVal || '' })
+        headers: sbHeaders(),
+        body: JSON.stringify({ p_booking_number: bid, p_phone: digits.length === 10 ? digits : '', p_track_token: digits.length === 10 ? '' : phone })
       });
       var d = r.ok ? await r.json() : null;
-      if (!d || d.ok !== true || !d.booking) {
-        msg.style.color = '#FCA5A5';
-        msg.textContent = (d && d.error) || 'Booking not found or unauthorized. Verify Booking ID and registered Mobile Number.';
-        return;
+      if (!r.ok || !d || d.ok === false || !d.booking_number) {
+        throw new Error((d && d.error) || 'Booking not found or mobile number did not match.');
       }
-      var b = d.booking;
-      var curIdx = stageIndex(b.status);
-      msg.style.color = '#86EFAC'; msg.textContent = '✓ Live status loaded from Supabase (' + b.status + ').';
+      msg.style.color = '#22C55E'; msg.textContent = '✅ Live status loaded for ' + d.booking_number;
+      document.getElementById('metaGrid').innerHTML =
+        '<div class="meta-box"><small>Booking ID</small><strong>' + esc(d.booking_number) + '</strong></div>' +
+        '<div class="meta-box"><small>Vehicle</small><strong>' + esc(d.vehicle_model || '—') + '</strong></div>' +
+        '<div class="meta-box"><small>Service</small><strong>' + esc(d.service_selected || '—') + '</strong></div>' +
+        '<div class="meta-box"><small>Current Stage</small><strong style="color:#00E5FF;">' + esc(d.status || 'Booking Confirmed') + '</strong></div>';
 
-      var timelineHtml = STAGES.map(function(label, idx){
-        var cls = idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '');
-        var ico = idx < curIdx ? '✅' : (idx === curIdx ? '🔵' : '⚪');
-        return '<div class="st-item ' + cls + '"><span>' + ico + '</span><span>' + (idx + 1) + '. ' + esc(label) + '</span></div>';
+      var activeIdx = resolveStageIdx(d.status);
+      document.getElementById('stageList').innerHTML = STAGES.map(function(st, i){
+        var cls = i < activeIdx ? 'stage-done' : (i === activeIdx ? 'stage-now' : '');
+        var icon = i < activeIdx ? '✅ Done' : (i === activeIdx ? '🔵 Current' : '⏳ Pending');
+        return '<li class="stage-item ' + cls + '"><span>' + (i + 1) + '. ' + esc(st) + '</span><span>' + icon + '</span></li>';
       }).join('');
 
-      var pPhotos = Array.isArray(b.pickup_photos) ? b.pickup_photos : [];
-      var dPhotos = Array.isArray(b.delivery_photos) ? b.delivery_photos : [];
-      var renderPhotos = function(arr){
-        var h = '';
-        for (var i = 0; i < 4; i++) {
-          h += arr[i] ? ('<div class="photo-slot"><a href="' + esc(arr[i]) + '" target="_blank" rel="noopener"><img src="' + esc(arr[i]) + '" alt="Photo ' + (i+1) + '" loading="lazy"></a></div>') : '<div class="photo-slot">Awaiting Upload</div>';
-        }
-        return h;
-      };
-
-      out.innerHTML = '<div class="card">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-        '<strong style="font-size:16px;color:#fff;">' + esc(b.booking_number) + ' — ' + esc(b.vehicle_model) + ' (' + esc(b.vehicle_mode) + ')</strong>' +
-        '<span class="pill" style="color:var(--cyan);border-color:var(--cyan);">' + esc(b.status) + '</span></div>' +
-        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:8px;"><strong>Area/PIN:</strong> ' + esc(b.pickup_area || '') + ' (' + esc(b.pincode || '') + ') • <strong>Service:</strong> ' + esc(b.service_selected || '') + (b.total_amount ? (' • <strong>Final Bill:</strong> ₹' + esc(b.total_amount)) : '') + '</p>' +
-        '<div class="stage-timeline">' + timelineHtml + '</div>' +
-        '<div style="font-size:12px;color:var(--cyan);font-weight:800;margin-top:10px;">4 Pickup Condition Photos</div><div class="photo-grid">' + renderPhotos(pPhotos) + '</div>' +
-        '<div style="font-size:12px;color:var(--green);font-weight:800;margin-top:10px;">4 Final Delivery Photos</div><div class="photo-grid">' + renderPhotos(dPhotos) + '</div></div>';
-    } catch (err) {
-      msg.style.color = '#FCA5A5'; msg.textContent = 'Connection error while loading live status.';
+      var revBox = document.getElementById('deliveredReviewCta');
+      if (activeIdx === 10) {
+        var rUrl = 'reviews.html?bid=' + encodeURIComponent(d.booking_number) + '&model=' + encodeURIComponent(d.vehicle_model || '') + '&pin=' + encodeURIComponent(d.pincode || '');
+        revBox.style.display = 'block';
+        revBox.innerHTML = '<div style="font-weight:800;color:#86EFAC;margin-bottom:8px;">🎉 Vehicle Delivered! Share Your 5-Star Feedback:</div>' +
+          '<a href="' + rUrl + '" class="btn btn-gold">⭐ Rate 5 Stars &amp; Submit Review →</a>';
+      } else {
+        revBox.style.display = 'none';
+      }
+      resBox.style.display = 'block';
+    } catch (e) {
+      resBox.style.display = 'none';
+      msg.style.color = '#FCA5A5'; msg.textContent = '❌ ' + (e.message || 'Could not load booking status.');
     }
   }
 
-  var params = new URLSearchParams(location.search);
-  var qId = (params.get('id') || '').trim().toUpperCase();
-  var qTok = (params.get('t') || '').trim();
-  if (qId) document.getElementById('tBid').value = qId;
-  if (qId && qTok) loadTrack(qId, '', qTok);
-
-  document.getElementById('trackForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var bid = document.getElementById('tBid').value.trim().toUpperCase();
-    var ph = document.getElementById('tPhone').value.replace(/[^0-9]/g, '').slice(-10);
-    if (!bid || (!ph && !qTok)) { document.getElementById('trackMsg').style.color='#FCA5A5'; document.getElementById('trackMsg').textContent='Enter Booking ID and registered 10-digit Mobile Number.'; return; }
-    loadTrack(bid, ph, qTok);
-  });
-})();
-</script>
-<footer>
-  <div class="container">
-    <strong>CC Motocrafts AI Engine Labs</strong> • Master Head Office &amp; AI Engine Lab, Alkapur Township &amp; Puppalguda, Hyderabad - 500089 + Verified 2W &amp; 4W Partner Garages Across Hyderabad with Doorstep Pickup &amp; Drop • MSME: UDYAM-TS-02-0387659 • WhatsApp/Call: <a href="tel:+918333084261">+91 8333084261</a> • B2B/Official Support Email: <a href="mailto:info@ccmotocrafts.in">info@ccmotocrafts.in</a>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="refund.html">Warranty &amp; Refund Policy</a>
-      <a href="genuine-parts.html">Genuine Spare Parts Policy</a>
-      <a href="policy.html">10-Point Legal Shield</a>
-    </div>
-  </div>
-</footer>
-<div class="mobile-dock" aria-label="Quick Actions">
-  <a href="index.html#book" style="background:var(--cyan);color:#04101B;">⚡ Book Now</a>
-  <a href="tel:+918333084261" style="background:var(--surface2);color:#fff;border:1px solid var(--border);">📞 Call</a>
-  <a id="waDockBtn" href="https://api.whatsapp.com/send?phone=918333084261" target="_blank" rel="noopener" style="background:var(--green);color:#052E16;">💬 WhatsApp</a>
-</div>
-<script>
-(function(){
-  var btn = document.getElementById('menuToggleBtn');
-  var drw = document.getElementById('menuDrawer');
-  if (btn && drw) {
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      var rect = btn.getBoundingClientRect();
-      drw.style.top = Math.min(window.innerHeight - 260, Math.max(54, Math.round(rect.bottom + 8))) + 'px';
-      var open = drw.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    drw.addEventListener('click', function(e){ e.stopPropagation(); });
-    document.addEventListener('click', function(){
-      drw.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  }
-  document.querySelectorAll('[data-set-mode]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var m = b.dataset.setMode === '4w' ? '4w' : '2w';
-      document.documentElement.dataset.mode = m;
-      try { localStorage.setItem('cc_active_mode', m); } catch(e){}
-      if (typeof window.onCCModeSwitch === 'function') window.onCCModeSwitch(m);
-    });
-  });
-  document.addEventListener('focusin', function(ev){ if (ev.target && /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) document.body.classList.add('kb-open'); });
-  document.addEventListener('focusout', function(){ setTimeout(function(){ if (!document.activeElement || !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) document.body.classList.remove('kb-open'); }, 120); });
-})();
-</script>
-<script>
-(function(){
-  'use strict';
-  var SB_PROJECTS = [
-    { url: 'https://mnwrebfyappibbnrkjct.supabase.co', key: 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0' }
-  ];
-  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
-  async function fetchOrders(q) {
-    var msg = document.getElementById('searchMsg');
-    var listEl = document.getElementById('ordersList');
-    msg.style.color = '#00E5FF'; msg.textContent = 'Checking Supabase & local records...';
-    var orders = [], refCount = 0;
-    for (var i = 0; i < SB_PROJECTS.length; i++) {
-      try {
-        var r = await fetch(SB_PROJECTS[i].url + '/rest/v1/rpc/get_public_booking_status', {
-          method: 'POST', headers: { 'apikey': SB_PROJECTS[i].key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_lookup: q })
-        });
-        if (r.ok) {
-          var d = await r.json();
-          if (d && Array.isArray(d.orders)) { orders = d.orders; refCount = Number(d.verified_referrals || 0); break; }
-        }
-      } catch(e){}
-    }
-    if (!orders.length) {
-      try {
-        var loc = JSON.parse(localStorage.getItem('cc_my_bookings') || '{}');
-        Object.keys(loc).forEach(function(k){
-          var b = loc[k];
-          if (k.toUpperCase() === q.toUpperCase() || String(b.customer_phone||'').slice(-10) === q.replace(/[^0-9]/g,'').slice(-10)) orders.push(b);
-        });
-      } catch(e){}
-    }
-    if (!orders.length) {
-      msg.style.color = '#FCA5A5'; msg.textContent = 'No matching bookings found for "' + q + '".';
-      listEl.innerHTML = ''; return;
-    }
-    msg.style.color = '#86EFAC'; msg.textContent = '✓ Recovered ' + orders.length + ' booking(s).';
-
-    var cleanPhone = String(orders[0].customer_phone || q).replace(/[^0-9]/g,'').slice(-10);
-    if (cleanPhone.length === 10) {
-      document.getElementById('referralBox').style.display = 'block';
-      document.getElementById('myRefCode').textContent = 'CCM-REF-' + cleanPhone.slice(-4) + ' (or ' + cleanPhone + ')';
-      document.getElementById('tier3').classList.toggle('unlocked', refCount >= 3);
-      document.getElementById('tier10').classList.toggle('unlocked', refCount >= 10);
-      document.getElementById('tier100').classList.toggle('unlocked', refCount >= 100);
-      var pct = refCount >= 100 ? 35 : refCount >= 10 ? 10 : refCount >= 3 ? 5 : 0;
-      document.getElementById('refSummary').textContent = 'Verified Delivered Referrals: ' + refCount + ' • Active Total Bill Discount: ' + pct + '%';
-    }
-
-    listEl.innerHTML = orders.map(function(b){
-      var otp = b.delivery_otp || b.handover_otp || '----';
-      var pPhotos = Array.isArray(b.pickup_photos) ? b.pickup_photos : [];
-      var dPhotos = Array.isArray(b.delivery_photos) ? b.delivery_photos : [];
-      var renderGrid = function(arr){
-        var html = '';
-        for (var j = 0; j < 4; j++) {
-          html += arr[j] ? ('<div class="photo-slot"><a href="' + esc(arr[j]) + '" target="_blank" rel="noopener"><img src="' + esc(arr[j]) + '" alt="Proof ' + (j+1) + '" loading="lazy"></a></div>') : '<div class="photo-slot">Pending</div>';
-        }
-        return html;
-      };
-      return '<div class="card">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-        '<strong style="font-size:15px;color:#fff;">' + esc(b.booking_number) + ' — ' + esc(b.vehicle_model) + '</strong>' +
-        '<span class="pill" style="border-color:var(--cyan);color:var(--cyan);">' + esc(b.status || 'Booking Confirmed') + '</span></div>' +
-        '<p style="font-size:12.5px;color:#CBD5E1;margin-bottom:6px;"><strong>Security Notice:</strong> Confidential Delivery OTP is never shown on public lookup — it is delivered directly via authorized customer verification.</p>' +
-        '<div style="font-size:11.5px;color:var(--cyan);font-weight:700;">4 Pickup Condition Photos</div><div class="photo-grid">' + renderGrid(pPhotos) + '</div>' +
-        '<div style="font-size:11.5px;color:var(--green);font-weight:700;margin-top:8px;">4 Final Delivery Photos</div><div class="photo-grid">' + renderGrid(dPhotos) + '</div></div>';
-    }).join('');
-  }
-
-  document.getElementById('orderSearchForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var q = document.getElementById('qInput').value.trim();
-    if (q) fetchOrders(q);
+  document.getElementById('trackForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    doLookup(document.getElementById('tBid').value, document.getElementById('tPhone').value);
   });
 
-  var qp = new URLSearchParams(location.search).get('q');
-  if (qp) { document.getElementById('qInput').value = qp; fetchOrders(qp); }
-  else {
-    try {
-      var last = JSON.parse(localStorage.getItem('cc_active_booking_banner') || 'null');
-      if (last && last.customer_phone) { document.getElementById('qInput').value = last.customer_phone; fetchOrders(last.customer_phone); }
-    } catch(e){}
-  }
-})();
-</script>
-<script>
-(function(){
-  var dp = null;
-  var btn = document.getElementById('installAppBtn');
-  var iosBar = document.getElementById('iosPwaBar');
-  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); dp = e;
-    if (btn) btn.style.display = 'inline-flex';
-  });
-  if (isIos && !isStandalone && iosBar && !sessionStorage.getItem('cc_ios_pwa_closed')) {
-    iosBar.classList.add('show');
-  }
-  if (btn) {
-    btn.addEventListener('click', async function(){
-      if (dp) { dp.prompt(); await dp.userChoice; dp = null; }
-      else if (isIos) { alert('Install CC Motocrafts on iPhone: Tap the Share button (⬆️) at the bottom of Safari, then tap "Add to Home Screen".'); }
-      else { alert('Install CC Motocrafts App: Tap your browser menu (⋮) -> "Install app" or "Add to Home screen".'); }
-    });
-  }
-  var closeIos = document.getElementById('closeIosPwa');
-  if (closeIos && iosBar) {
-    closeIos.addEventListener('click', function(){ iosBar.classList.remove('show'); sessionStorage.setItem('cc_ios_pwa_closed', '1'); });
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('id') || q.get('bid')) document.getElementById('tBid').value = (q.get('id') || q.get('bid')).trim().toUpperCase();
+  if (q.get('token') || q.get('phone')) {
+    document.getElementById('tPhone').value = (q.get('token') || q.get('phone')).trim();
+    if (document.getElementById('tBid').value) doLookup(document.getElementById('tBid').value, document.getElementById('tPhone').value);
   }
 })();
 </script>

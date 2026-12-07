@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CC Motocrafts | Multi-Brand Car & SUV Service — 800cc to 6500cc ICE/Hybrid (Strictly No EVs)</title>
+<title>CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler</title>
 <meta name="description" content="Multi-Brand Car &amp; SUV Service — 800cc to 6500cc ICE/Hybrid, Strictly No EVs. Free Pickup &amp; Drop in 14+ Hyderabad VIP Zones, 4-Photo + OTP Pickup/Drop, Sealed OEM Parts &amp; Old Parts Return, 30-Day Workmanship Guarantee &amp; 1-Year Engine Overhaul Warranty. Call +91 8333084261.">
 <link rel="canonical" href="https://cars.ccmotocrafts.in/">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -77,7 +77,7 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
     <div class="brand">
       <img src="icon-192.png" alt="CC Motocrafts Logo">
       <div>
-        <div class="brand-t">CC Motocrafts (4W Cars &amp; SUVs)</div>
+        <div class="brand-t">CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler</div>
         <div class="brand-s">cars.ccmotocrafts.in • Hyderabad</div>
       </div>
     </div>
@@ -85,6 +85,7 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
       <a href="#rates" class="btn btn-outline" style="font-size:12px;padding:7px 11px;">📋 Rates</a>
       <a href="orders.html" class="btn btn-outline" style="font-size:12px;padding:7px 11px;">📍 Track</a>
       <a href="reviews.html" class="btn btn-gold" style="font-size:12px;padding:7px 11px;">⭐ Reviews</a>
+      <a href="policy.html" class="btn btn-outline" style="font-size:12px;padding:7px 11px;">🛡️ Policy</a>
       <button type="button" id="installAppBtn" class="btn btn-outline" style="font-size:12px;padding:7px 11px;border-color:#00E5FF;color:#00E5FF;">📲 Install App</button>
       <a href="#book" class="btn btn-cyan" style="font-size:12px;padding:7px 12px;">⚡ Book Now</a>
     </div>
@@ -99,7 +100,7 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
         <span class="pill pill-gold">4W DEDICATED HUB • cars.ccmotocrafts.in</span>
         <span class="pill pill-red">STRICTLY NO EVs</span>
       </div>
-      <h1 class="hero-h1">Multi-Brand Car &amp; SUV Service — 800cc to 6500cc ICE/Hybrid, Strictly No EVs</h1>
+      <h1 class="hero-h1">CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler</h1>
       <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Starting ₹1,499+ • Hatchbacks, Sedans, SUVs &amp; Luxury Cars (Petrol, Diesel, CNG &amp; Hybrid) • Free Doorstep Pickup &amp; Drop in 14+ Hyderabad VIP Zones • 4-Photo + OTP Security.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="#book" class="btn btn-gold">⚡ Book Doorstep Service Now</a>
@@ -190,19 +191,11 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
 
       <form id="bookingForm" novalidate>
         <div class="grid-2">
-          <div>
-            <label class="fl" for="brandSel">Select Brand *</label>
-            <select id="brandSel"></select>
-          </div>
-          <div>
-            <label class="fl" for="modelSel">Select Model *</label>
-            <select id="modelSel"></select>
-          </div>
+          <div><label class="fl" for="brandSel">Brand *</label><select id="brandSel"></select></div>
+          <div><label class="fl" for="modelSel">Model *</label><select id="modelSel"></select></div>
         </div>
         <div class="grid-2">
-          <div>
-            <label class="fl" for="svcSel">Service / Repair Required *</label>
-            <select id="svcSel">
+          <div><label class="fl" for="svcSel">Service Needed *</label><select id="svcSel">
             <option value="4W Hatchback Periodic Service (From ₹1,499)">Hatchback Periodic Car Service (From ₹1,499)</option>
             <option value="4W Sedan / Compact SUV Service (From ₹1,999)">Sedan / Compact SUV Periodic Service (From ₹1,999)</option>
             <option value="4W Car AC Gas Refill & Cooling (From ₹1,299)">Car AC Gas Refill &amp; Cooling Repair (From ₹1,299)</option>
@@ -210,41 +203,8 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
             <option value="4W Brake, Clutch & Suspension Overhaul">Brake, Clutch &amp; Suspension Overhaul</option>
             <option value="4W Electrical, OBD-II & ECM Diagnostics">Electrical, OBD-II &amp; ECM Diagnostics</option>
             <option value="4W Accident Repair, Denting & Painting">Accident Repair, Denting &amp; Painting</option>
-            <option value="4W Breakdown / Hydraulic Flatbed Towing">4W Breakdown / Hydraulic Flatbed Towing</option></select>
-          </div>
-          
-          <div>
-            <label class="fl" for="fuelType">Fuel Type (Strictly No EVs) *</label>
-            <select id="fuelType">
-              <option value="Petrol">Petrol</option>
-              <option value="Diesel">Diesel</option>
-              <option value="CNG">CNG</option>
-              <option value="Hybrid">Hybrid (Petrol-Hybrid)</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="fl" for="probNotes">Problem Details / Vehicle Reg No. (Optional)</label>
-          <input id="probNotes" type="text" placeholder="e.g. Starting issue, brake noise, periodic oil service, TS07...">
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="fl" for="custName">Customer Name *</label>
-            <input id="custName" type="text" placeholder="Full name" autocomplete="name">
-          </div>
-          <div>
-            <label class="fl" for="custPhone">10-Digit Mobile (WhatsApp) *</label>
-            <input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit Indian mobile" autocomplete="tel">
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="fl" for="pinCode">Hyderabad 6-Digit VIP PIN Code *</label>
-            <input id="pinCode" type="tel" inputmode="numeric" maxlength="6" value="500089" placeholder="e.g. 500089">
-          </div>
-          <div>
-            <label class="fl" for="areaSel">Quick Select VIP Zone *</label>
-            <select id="areaSel">
+            <option value="4W Breakdown / Hydraulic Flatbed Towing">4W Breakdown / Hydraulic Flatbed Towing</option></select></div>
+          <div><label class="fl" for="areaSel">Hyderabad VIP Area &amp; PIN *</label><select id="areaSel">
               <option value="500089">500089 — Manikonda / Alkapur Township / Puppalguda</option>
               <option value="500086">500086 — Kali Mandir / Bandlaguda Jagir / Kismatpur / Hydershakote</option>
               <option value="500091">500091 — Langar Houz / Golconda</option>
@@ -262,39 +222,29 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
               <option value="500072">500072 — Kukatpally / KPHB</option>
               <option value="500049">500049 — Miyapur</option>
               <option value="500050">500050 — Chandanagar</option>
-            </select>
-          </div>
+            </select></div>
         </div>
-        <div id="pinStatus" style="font-size:12px;color:#86EFAC;margin-top:6px;font-weight:700;">✅ VIP Zone Verified — ₹0 FREE Doorstep Pickup &amp; Drop Included</div>
-        <div class="grid-3">
-          <div>
-            <label class="fl" for="pickupPref">Pickup Preference *</label>
-            <select id="pickupPref">
-              <option value="Doorstep Pickup & Drop (35-45 Min Dispatch)">Doorstep Pickup &amp; Drop (35–45 Min Dispatch)</option>
-              <option value="Self Drop at Master Head Office (Alkapur Township)">Self Drop at Master Head Office (Alkapur Township)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fl" for="prefDate">Preferred Date *</label>
-            <input id="prefDate" type="date">
-          </div>
-          <div>
-            <label class="fl" for="prefTime">Preferred Time Slot *</label>
-            <select id="prefTime">
-              <option value="Immediate (35-45 Mins)">Immediate (35–45 Mins)</option>
-              <option value="Morning (9 AM - 12 PM)">Morning (9 AM – 12 PM)</option>
-              <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM – 4 PM)</option>
-              <option value="Evening (4 PM - 8 PM)">Evening (4 PM – 8 PM)</option>
-            </select>
-          </div>
+        <input id="pinCode" type="hidden" value="500089">
+        <div id="pinStatus" style="font-size:12px;color:#86EFAC;margin-top:5px;font-weight:700;">✅ VIP Zone Verified — ₹0 FREE Doorstep Pickup &amp; Drop (35–45 Mins)</div>
+        <div style="margin-top:8px;"><label class="fl" for="fuelType">Fuel Type (No EVs)</label><select id="fuelType"><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="CNG">CNG</option><option value="Hybrid">Hybrid</option></select></div>
+        <div class="grid-2">
+          <div><label class="fl" for="custName">Your Name *</label><input id="custName" type="text" placeholder="Full name" autocomplete="name"></div>
+          <div><label class="fl" for="custPhone">10-Digit Mobile (WhatsApp) *</label><input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"></div>
         </div>
-
+        <div><label class="fl" for="probNotes">Problem / Vehicle No. (Optional)</label><input id="probNotes" type="text" placeholder="Optional — e.g. Starting issue, brake noise"></div>
+        <details style="margin-top:8px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+          <summary style="font-size:12px;font-weight:700;color:var(--cyan);cursor:pointer;">⚙️ Change Pickup Date / Time / Self-Drop (Default: Immediate Doorstep Pickup)</summary>
+          <div class="grid-3" style="margin-top:8px;">
+            <div><label class="fl" for="pickupPref">Pickup Mode</label><select id="pickupPref"><option value="Doorstep Pickup & Drop (35-45 Min Dispatch)">Doorstep Pickup (35–45 Min)</option><option value="Self Drop at Master Head Office (Alkapur Township)">Self Drop (Alkapur)</option></select></div>
+            <div><label class="fl" for="prefDate">Date</label><input id="prefDate" type="date"></div>
+            <div><label class="fl" for="prefTime">Time Slot</label><select id="prefTime"><option value="Immediate (35-45 Mins)">Immediate (35–45 Mins)</option><option value="Morning (9 AM - 12 PM)">Morning (9 AM–12 PM)</option><option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM–4 PM)</option><option value="Evening (4 PM - 8 PM)">Evening (4 PM–8 PM)</option></select></div>
+          </div>
+        </details>
         <label class="consent-box">
           <input id="policyConsent" type="checkbox" checked>
-          <span style="font-size:12.5px;color:#E2E8F0;">I agree to <a href="policy.html" target="_blank">CC Motocrafts Terms, Warranty &amp; Genuine Parts Policy</a> (Strictly No EVs).</span>
+          <span style="font-size:12.5px;color:#E2E8F0;">I agree to <a href="policy.html" target="_blank">A-to-Z Terms, Warranty &amp; Genuine Parts Policy</a> (Strictly No EVs).</span>
         </label>
-
-        <button type="submit" id="submitBtn" class="btn btn-gold" style="width:100%;font-size:15px;min-height:48px;">Submit Service Booking Request</button>
+        <button type="submit" id="submitBtn" class="btn btn-gold" style="width:100%;font-size:15px;min-height:48px;">Confirm Booking Now</button>
         <div id="formMsg" style="margin-top:10px;font-size:13px;font-weight:700;min-height:20px;"></div>
       </form>
     </div>
@@ -340,7 +290,7 @@ footer { border-top:1px solid var(--border); margin-top:18px; padding:18px 0 26p
 
 <footer>
   <div class="container">
-    <p style="color:#E2E8F0;font-weight:700;margin-bottom:4px;">CC Motocrafts AI Engine Labs • Master Head Office, Alkapur Township &amp; Puppalguda, Hyderabad - 500089 • MSME: UDYAM-TS-02-0387659</p>
+    <p style="color:#E2E8F0;font-weight:700;margin-bottom:4px;">CarS CareS Motocrafts AI Engine Labs Service Centre – Multi-Brand 4-Wheeler • Master Head Office, Alkapur Township &amp; Puppalguda, Hyderabad - 500089 • MSME: UDYAM-TS-02-0387659</p>
     <p style="margin-bottom:6px;">Booking Helpline &amp; WhatsApp: <a href="tel:+918333084261"><strong>+91 8333084261</strong></a> • <a href="reviews.html">Verified Reviews</a> • <a href="policy.html">Policy &amp; Terms</a></p>
     <p style="color:#FDE68A;font-weight:700;">For Customer Complaints, Corporate Proposals &amp; Advertising Enquiries Only: <a href="mailto:info@ccmotocrafts.in" style="color:#00E5FF;">info@ccmotocrafts.in</a></p>
   </div>
