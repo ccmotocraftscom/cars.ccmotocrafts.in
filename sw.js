@@ -1,5 +1,5 @@
-// CC Motocrafts AI Engine Labs — Network-First HTML + Fast Asset Cache Service Worker (v81-4w)
-const CACHE_NAME = 'cc-motocrafts-v81-4w';
+// CC Motocrafts AI Engine Labs — Network-First HTML + Fast Asset Cache Service Worker (v82-4w)
+const CACHE_NAME = 'cc-motocrafts-v82-4w';
 const STATIC_ASSETS = [
   '/ads-config.js',
   '/pincodes-config.js',

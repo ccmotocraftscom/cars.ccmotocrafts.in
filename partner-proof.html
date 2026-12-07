@@ -286,7 +286,7 @@
       if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Pickup OTP verification or save failed.');
       fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'pickup_proof', booking_number: activeBooking.booking_number }) }).catch(function(){});
       document.getElementById('dIdStatus').textContent = activeBooking.booking_number + ' • Vehicle Picked Up';
-      msg.style.color = '#22C55E'; msg.textContent = '4 Pickup Photos + Pickup OTP verified!';
+      msg.style.color = '#22C55E'; msg.textContent = '4 Pickup Photos + Pickup OTP verified at ' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'}) + '!';
       var custUpdate = 'Hello ' + (activeBooking.customer_name || 'Sir/Madam') + ',\n\n' +
         'Booking ID: ' + activeBooking.booking_number + ' (' + (activeBooking.vehicle_model || 'Vehicle') + ')\n' +
         'Our team has collected your vehicle with 4-side & odometer photo proof and brought it to our workshop. We will perform a full OBD & mechanical checkup and share photos/videos with exact part & service details on WhatsApp. Nothing will be replaced or billed without your approval.\n\n— CC Motocrafts (+91 8333084261)';
@@ -348,7 +348,7 @@
       var out = await r.json();
       if (!r.ok || !out || out.ok === false) throw new Error((out && out.error) || 'Delivery confirmation failed.');
 
-      var revUrl = 'https://www.ccmotocrafts.in/reviews.html?bid=' + encodeURIComponent(activeBooking.booking_number) +
+      var revUrl = 'https://cars.ccmotocrafts.in/reviews.html?bid=' + encodeURIComponent(activeBooking.booking_number) +
         '&area=' + encodeURIComponent(activeBooking.pickup_area || '') +
         '&pin=' + encodeURIComponent(activeBooking.pincode || '') +
         '&model=' + encodeURIComponent(activeBooking.vehicle_model || '') +

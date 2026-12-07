@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CC Motocrafts 4W — Car &amp; SUV Reviews | Verified Customer Reviews</title>
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg:#070B14; --card:#101726; --card2:#0A101D; --border:rgba(255,255,255,.14); --text:#F1F5F9; --muted:#9AA8BE; --cyan:#00E5FF; --gold:#F59E0B; --green:#22C55E; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:14px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:15px; }
+  h1 { font-size:21px; color:var(--cyan); margin-bottom:6px; }
+  h2 { font-size:17px; color:#fff; margin-bottom:8px; }
+  label { display:block; font-size:12.5px; font-weight:700; color:#CBD5E1; margin:10px 0 4px; }
+  input, select, textarea { width:100%; background:var(--card2); color:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 12px; font-size:14px; min-height:44px; }
+  textarea { min-height:96px; resize:vertical; }
+  .stars { display:inline-flex; gap:6px; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:6px 10px; }
+  .star-btn { font-size:32px; background:none; border:none; cursor:pointer; color:#334155; padding:2px 4px; line-height:1; }
+  .star-btn.active { color:#FBBF24; text-shadow:0 0 12px rgba(251,191,36,.45); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 15px; border-radius:10px; font-weight:800; font-size:13.5px; border:none; cursor:pointer; text-decoration:none; min-height:44px; }
+  .btn-cyan { background:var(--cyan); color:#04111D; }
+  .btn-gold { background:var(--gold); color:#111827; }
+  .btn-green { background:#16A34A; color:#fff; }
+  .btn-outline { background:rgba(255,255,255,.06); color:#fff; border:1px solid var(--border); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:11px; }
+  .rev-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .status-box { margin-top:12px; padding:11px 13px; border-radius:10px; font-size:13px; font-weight:700; display:none; }
+  .status-ok { display:block; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.4); color:#BBF7D0; }
+  .status-err { display:block; background:rgba(239,68,68,.16); border:1px solid rgba(239,68,68,.4); color:#FECACA; }
+  .status-info { display:block; background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.35); color:#BAE6FD; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html" class="btn btn-outline">← Back to Home</a>
+    <a href="orders.html" class="btn btn-outline">📍 My Bookings &amp; 11-Stage Tracking</a>
+  </div>
+
+  <div class="card" style="border-color:rgba(245,158,11,.4);">
+    <h1>⭐ Rate 5 Stars — CC Motocrafts 4W — Car &amp; SUV Reviews</h1>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Tap <strong>"Copy &amp; Post on Google"</strong> to submit directly via your Google/Gmail account in 1 click, OR submit your verified review right here on our website below.</p>
+    <label for="quickMatter">Pre-Written 5-Star Review Matter (Editable):</label>
+    <textarea id="quickMatter">Excellent doorstep car service with CC Motocrafts! Timely pickup with 4-photo & OTP proof, thorough OBD-II inspection, transparent WhatsApp estimate before work, genuine sealed OEM parts with old parts returned, and smooth delivery.</textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" id="copyAndGoogleBtn" class="btn btn-gold">📋 Copy &amp; Post 5-Star Review on Google →</button>
+      <a href="https://www.google.com/search?q=CC+Motocrafts+AI+Engine+Labs+Alkapur+Township+Hyderabad+reviews" target="_blank" rel="noopener" class="btn btn-green">⭐ Direct Google Review Link</a>
+    </div>
+    <div id="copyMsg" style="margin-top:8px;font-size:12.5px;color:#86EFAC;font-weight:700;min-height:18px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Direct On-Site Verified Review Form (5-Star Pre-Selected)</h2>
+    <form id="reviewForm" novalidate>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+        <div><label for="revName">Customer Name *</label><input id="revName" type="text" placeholder="Your full name"></div>
+        <div><label for="revContact">Email / 10-Digit Mobile *</label><input id="revContact" type="text" placeholder="name@gmail.com or 10-digit mobile"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+        <div><label for="revArea">Hyderabad VIP Area &amp; PIN *</label><select id="revArea"><option value="">-- Select VIP Area &amp; PIN --</option><option value="Manikonda / Alkapur Township / Puppalguda — 500089" data-pin="500089">Manikonda / Alkapur Township / Puppalguda — 500089</option>
+            <option value="Kali Mandir / Bandlaguda Jagir / Kismatpur / Hydershakote — 500086" data-pin="500086">Kali Mandir / Bandlaguda Jagir / Kismatpur / Hydershakote — 500086</option>
+            <option value="Langar Houz / Golconda — 500091" data-pin="500091">Langar Houz / Golconda — 500091</option>
+            <option value="Attapur / Upperpally / Rajendranagar — 500048" data-pin="500048">Attapur / Upperpally / Rajendranagar — 500048</option>
+            <option value="Kokapet / Narsingi / Gandipet — 500075" data-pin="500075">Kokapet / Narsingi / Gandipet — 500075</option>
+            <option value="Gachibowli / Nanakramguda — 500032" data-pin="500032">Gachibowli / Nanakramguda — 500032</option>
+            <option value="HITEC City / Madhapur — 500081" data-pin="500081">HITEC City / Madhapur — 500081</option>
+            <option value="Kondapur — 500084" data-pin="500084">Kondapur — 500084</option>
+            <option value="Tellapur / Nallagandla — 500019" data-pin="500019">Tellapur / Nallagandla — 500019</option>
+            <option value="Jubilee Hills — 500033" data-pin="500033">Jubilee Hills — 500033</option>
+            <option value="Banjara Hills — 500034" data-pin="500034">Banjara Hills — 500034</option>
+            <option value="Shaikpet / Tolichowki — 500008" data-pin="500008">Shaikpet / Tolichowki — 500008</option>
+            <option value="Film Nagar — 500096" data-pin="500096">Film Nagar — 500096</option>
+            <option value="Mehdipatnam / Asif Nagar — 500028" data-pin="500028">Mehdipatnam / Asif Nagar — 500028</option>
+            <option value="Kukatpally / KPHB — 500072" data-pin="500072">Kukatpally / KPHB — 500072</option>
+            <option value="Miyapur — 500049" data-pin="500049">Miyapur — 500049</option>
+            <option value="Chandanagar — 500050" data-pin="500050">Chandanagar — 500050</option></select></div>
+        <div><label for="revBid">Completed Booking ID (Optional)</label><input id="revBid" type="text" placeholder="Optional — e.g. CCS-4W-1234"></div>
+      </div>
+      <div><label for="revModel">Vehicle Model *</label><input id="revModel" type="text" placeholder="e.g. Hyundai Creta / Maruti Swift / Toyota Innova"></div>
+      <label>Star Rating (5-Star Pre-Selected — Tap 1 to 5 Stars) *</label>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="stars" id="starGroup">
+          <button type="button" class="star-btn active" data-val="1">★</button>
+          <button type="button" class="star-btn active" data-val="2">★</button>
+          <button type="button" class="star-btn active" data-val="3">★</button>
+          <button type="button" class="star-btn active" data-val="4">★</button>
+          <button type="button" class="star-btn active" data-val="5">★</button>
+        </div>
+        <span id="starLabel" style="font-size:13px;font-weight:800;color:#FDE68A;">5 / 5 Stars — Excellent</span>
+      </div>
+      <input type="hidden" id="revRating" value="5">
+      <label for="revText">Your Review *</label>
+      <textarea id="revText">Excellent doorstep car service with CC Motocrafts! Timely pickup with 4-photo & OTP proof, thorough OBD-II inspection, transparent WhatsApp estimate before work, genuine sealed OEM parts with old parts returned, and smooth delivery.</textarea>
+      <div style="margin-top:12px;">
+        <button type="submit" id="revSubmitBtn" class="btn btn-cyan" style="width:100%;">Submit Verified Review</button>
+      </div>
+      <div id="revStatus" class="status-box" role="alert"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Latest Verified 4W Reviews</h2>
+    <div id="reviewsGrid" class="grid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SB_URL = 'https://mnwrebfyappibbnrkjct.supabase.co';
+  var SB_KEY = 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0';
+  var GBP_URL = 'https://www.google.com/search?q=CC+Motocrafts+AI+Engine+Labs+Alkapur+Township+Hyderabad+reviews';
+  var DIV = '4W';
+  var LABELS = { 1:'1 / 5 Stars — Poor', 2:'2 / 5 Stars — Fair', 3:'3 / 5 Stars — Good', 4:'4 / 5 Stars — Very Good', 5:'5 / 5 Stars — Excellent' };
+
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sbHeaders() {
+    var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+    if (SB_KEY.indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + SB_KEY;
+    return h;
+  }
+
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('bid') || q.get('id')) document.getElementById('revBid').value = (q.get('bid') || q.get('id')).trim().toUpperCase();
+  if (q.get('model')) document.getElementById('revModel').value = q.get('model').trim();
+  if (q.get('pin')) {
+    var sel = document.getElementById('revArea');
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].getAttribute('data-pin') === q.get('pin').trim()) { sel.selectedIndex = i; break; }
+    }
+  }
+
+  document.getElementById('copyAndGoogleBtn').addEventListener('click', function(){
+    var txt = document.getElementById('quickMatter').value.trim();
+    if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(function(){});
+    document.getElementById('copyMsg').textContent = '✅ 5-Star review copied! Opening Google Review page — just paste & submit with your Google account.';
+    window.open(GBP_URL, '_blank', 'noopener');
+  });
+
+  var starBtns = document.querySelectorAll('.star-btn');
+  function setStars(v) {
+    v = Math.max(1, Math.min(5, Number(v) || 5));
+    document.getElementById('revRating').value = String(v);
+    document.getElementById('starLabel').textContent = LABELS[v];
+    starBtns.forEach(function(b){ b.classList.toggle('active', Number(b.dataset.val) <= v); });
+  }
+  starBtns.forEach(function(b){ b.addEventListener('click', function(){ setStars(b.dataset.val); }); });
+
+  function showStatus(type, txt) {
+    var box = document.getElementById('revStatus');
+    box.className = 'status-box ' + (type === 'ok' ? 'status-ok' : type === 'err' ? 'status-err' : 'status-info');
+    box.textContent = txt;
+  }
+
+  async function loadReviews() {
+    var grid = document.getElementById('reviewsGrid');
+    try {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/get_live_review_stats', { method:'POST', headers:sbHeaders(), body:'{}' });
+      var d = r.ok ? await r.json() : null;
+      var rows = (d && Array.isArray(d.reviews)) ? d.reviews.filter(function(rv){ return String(rv.vehicle_mode || DIV).toUpperCase().indexOf(DIV) === 0; }) : [];
+      if (!rows.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">No verified ' + DIV + ' reviews yet — be the first to submit above!</div>';
+        return;
+      }
+      grid.innerHTML = rows.map(function(rv){
+        return '<div class="rev-card"><div style="color:#FBBF24;font-weight:900;">' + '★'.repeat(rv.rating || 5) + ' • ✓ Verified</div><strong>' + esc(rv.customer_name) + ' • ' + esc(rv.vehicle_model) + '</strong><div style="font-size:11.5px;color:var(--cyan);">' + esc(rv.area_pincode || 'Hyderabad') + '</div><p style="font-size:12.5px;color:#E2E8F0;margin-top:4px;">' + esc(rv.review_text) + '</p></div>';
+      }).join('');
+    } catch (e) {}
+  }
+
+  document.getElementById('reviewForm').addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    var btn = document.getElementById('revSubmitBtn');
+    var name = document.getElementById('revName').value.trim();
+    var contact = document.getElementById('revContact').value.trim();
+    var area = document.getElementById('revArea').value.trim();
+    var bid = document.getElementById('revBid').value.trim().toUpperCase();
+    var model = document.getElementById('revModel').value.trim();
+    var rating = Number(document.getElementById('revRating').value || 5);
+    var text = document.getElementById('revText').value.trim();
+
+    if (!bid && name.length < 2) { showStatus('err', '❌ Please enter your name.'); return; }
+    if (!bid && !area) { showStatus('err', '❌ Please select your Hyderabad VIP Area & PIN.'); return; }
+    if (!bid && model.length < 2) { showStatus('err', '❌ Please enter your vehicle model.'); return; }
+    if (text.length < 10) { showStatus('err', '❌ Please write at least 10 characters in your review.'); return; }
+
+    btn.disabled = true;
+    showStatus('info', '⏳ Saving your verified review...');
+    try {
+      var r = await fetch(SB_URL + '/rest/v1/rpc/submit_verified_review', {
+        method:'POST',
+        headers:sbHeaders(),
+        body:JSON.stringify({
+          p_booking_number: bid,
+          p_contact: contact,
+          p_rating: rating,
+          p_review_text: text,
+          p_vehicle_model: model,
+          p_service_photo_url: '',
+          p_customer_name: name,
+          p_vehicle_mode: DIV,
+          p_area_pincode: area
+        })
+      });
+      var out = null;
+      try { out = await r.json(); } catch (e) {}
+      if (!r.ok || !out || out.ok !== true) throw new Error((out && (out.error || out.message)) || ('HTTP ' + r.status));
+      showStatus('ok', '✅ Thank you! Your verified review is now live below.');
+      loadReviews();
+    } catch (e) {
+      showStatus('err', '❌ ' + (e.message || 'Could not submit review.'));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  loadReviews();
+})();
+</script>
+</body>
+</html>
