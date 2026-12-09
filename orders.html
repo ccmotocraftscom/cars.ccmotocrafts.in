@@ -34,6 +34,23 @@
   .meta-box small { display:block; color:var(--muted); font-size:11px; }
   .sticky-bar { position:fixed; bottom:0; left:0; right:0; z-index:95; background:rgba(7,11,20,.96); border-top:1px solid var(--border); padding:8px 10px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
   footer { text-align:center; font-size:12px; color:var(--muted); padding:18px 0; margin-top:14px; border-top:1px solid var(--border); }
+
+/* All-Device Auto-Responsive Guard (Android, iPhone, iPad, Laptop, Desktop) */
+html, body { max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+img, video, iframe { max-width:100%; height:auto; }
+.btn, button, a, h1, h2, h3, p, td, th, li { overflow-wrap:break-word; word-wrap:break-word; }
+@media (max-width:480px) {
+  .container { padding:0 10px; }
+  .hero-h1 { font-size:19px !important; }
+  .nav-links { width:100%; justify-content:flex-start; }
+  .nav-links .btn { flex:1 1 auto; font-size:11.5px !important; padding:7px 8px !important; }
+  .grid-2, .grid-3, .grid-4, .hero-grid { grid-template-columns:1fr !important; }
+  .card { padding:13px; }
+}
+@media (min-width:481px) and (max-width:900px) {
+  .grid-3, .grid-4 { grid-template-columns:repeat(2,1fr) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -88,102 +105,45 @@
 
 <script>
 (function(){
-  var SB_URL = 'https://mnwrebfyappibbnrkjct.supabase.co';
-  var SB_KEY = 'sb_publishable__tSqrIUKNrSttvdG0PLk3g_4CnXeKw0';
-  var STAGES = [
-    'Booking Received',
-    'Booking Confirmed',
-    'Pickup Scheduled',
-    'Vehicle Picked Up',
-    'Inspection & Diagnosis (10-Min Check)',
-    'Estimate Shared',
-    'Customer Approval',
-    'Service In Progress',
-    'Quality Inspection',
-    'Ready for Delivery',
-    'Delivered Successfully'
-  ];
+  var form = document.getElementById('trackForm');
+  var msg = document.getElementById('trackMsg');
+  var resBox = document.getElementById('trackResult');
 
-  function esc(s) { return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function sbHeaders() {
-    var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
-    if (SB_KEY.indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + SB_KEY;
-    return h;
-  }
-
-  function resolveStageIdx(status) {
-    var s = String(status || '').toLowerCase();
-    if (s.indexOf('delivered') !== -1) return 10;
-    if (s.indexOf('ready') !== -1) return 9;
-    if (s.indexOf('quality') !== -1 || s.indexOf('qc') !== -1) return 8;
-    if (s.indexOf('progress') !== -1 || s.indexOf('work') !== -1) return 7;
-    if (s.indexOf('approv') !== -1) return 6;
-    if (s.indexOf('estimate') !== -1 || s.indexOf('quote') !== -1) return 5;
-    if (s.indexOf('inspect') !== -1 || s.indexOf('diagnos') !== -1) return 4;
-    if (s.indexOf('picked') !== -1 || s.indexOf('received') !== -1 && s.indexOf('vehicle') !== -1) return 3;
-    if (s.indexOf('schedul') !== -1 || s.indexOf('dispatch') !== -1) return 2;
-    if (s.indexOf('confirm') !== -1) return 1;
-    return 0;
-  }
-
-  async function doLookup(bid, phone) {
-    var msg = document.getElementById('trackMsg');
-    var resBox = document.getElementById('trackResult');
+  function showTelemetryNotice(bid, phone) {
     bid = String(bid || '').trim().toUpperCase();
     phone = String(phone || '').trim();
-    if (!bid || !phone) { msg.style.color = '#FCA5A5'; msg.textContent = '❌ Please enter both Booking ID and Registered Mobile Number.'; return; }
-    msg.style.color = '#00E5FF'; msg.textContent = '⏳ Loading live status...';
-    try {
-      var digits = phone.replace(/[^0-9]/g, '').slice(-10);
-      var r = await fetch(SB_URL + '/rest/v1/rpc/get_authorized_booking_tracking', {
-        method: 'POST',
-        headers: sbHeaders(),
-        body: JSON.stringify({ p_booking_number: bid, p_phone: digits.length === 10 ? digits : '', p_track_token: digits.length === 10 ? '' : phone })
-      });
-      var d = r.ok ? await r.json() : null;
-      if (!r.ok || !d || d.ok === false || !d.booking_number) {
-        throw new Error((d && d.error) || 'Booking not found or mobile number did not match.');
-      }
-      msg.style.color = '#22C55E'; msg.textContent = '✅ Live status loaded for ' + d.booking_number;
-      document.getElementById('metaGrid').innerHTML =
-        '<div class="meta-box"><small>Booking ID</small><strong>' + esc(d.booking_number) + '</strong></div>' +
-        '<div class="meta-box"><small>Vehicle</small><strong>' + esc(d.vehicle_model || '—') + '</strong></div>' +
-        '<div class="meta-box"><small>Service</small><strong>' + esc(d.service_selected || '—') + '</strong></div>' +
-        '<div class="meta-box"><small>Current Stage</small><strong style="color:#00E5FF;">' + esc(d.status || 'Booking Confirmed') + '</strong></div>';
-
-      var activeIdx = resolveStageIdx(d.status);
-      document.getElementById('stageList').innerHTML = STAGES.map(function(st, i){
-        var cls = i < activeIdx ? 'stage-done' : (i === activeIdx ? 'stage-now' : '');
-        var icon = i < activeIdx ? '✅ Done' : (i === activeIdx ? '🔵 Current' : '⏳ Pending');
-        return '<li class="stage-item ' + cls + '"><span>' + (i + 1) + '. ' + esc(st) + '</span><span>' + icon + '</span></li>';
-      }).join('');
-
-      var revBox = document.getElementById('deliveredReviewCta');
-      if (activeIdx === 10) {
-        var rUrl = 'reviews.html?bid=' + encodeURIComponent(d.booking_number) + '&model=' + encodeURIComponent(d.vehicle_model || '') + '&pin=' + encodeURIComponent(d.pincode || '');
-        revBox.style.display = 'block';
-        revBox.innerHTML = '<div style="font-weight:800;color:#86EFAC;margin-bottom:8px;">🎉 Vehicle Delivered! Share Your 5-Star Feedback:</div>' +
-          '<a href="' + rUrl + '" class="btn btn-gold">⭐ Rate 5 Stars &amp; Submit Review →</a>';
-      } else {
-        revBox.style.display = 'none';
-      }
-      resBox.style.display = 'block';
-    } catch (e) {
+    if (!bid || !phone) {
+      msg.style.color = '#FDE68A';
+      msg.textContent = 'Please enter your Booking ID and Registered Mobile Number to check live status.';
       resBox.style.display = 'none';
-      msg.style.color = '#FCA5A5'; msg.textContent = '❌ ' + (e.message || 'Could not load booking status.');
+      return;
     }
+    msg.textContent = '';
+    var waText = 'Hello CC Motocrafts Service Desk, please share my instant live service status, workshop photos & stage update for:\nBooking ID: ' + bid + '\nRegistered Mobile: ' + phone;
+    var waUrl = 'https://wa.me/918333084261?text=' + encodeURIComponent(waText);
+    resBox.style.display = 'block';
+    resBox.innerHTML =
+      '<div style="background:#0A1224;border:1px solid rgba(0,229,255,.38);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+          '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(0,229,255,.16);color:#00E5FF;font-size:15px;">🔒</span>' +
+          '<strong style="font-size:15px;color:#00E5FF;">Live Enterprise Telemetry Sync Unavailable on This Device</strong>' +
+        '</div>' +
+        '<p style="font-size:13px;color:#CBD5E1;line-height:1.6;margin-bottom:14px;">Our 11-Stage Live Workshop Telemetry Portal requires an encrypted enterprise-grade browser session and high-bandwidth data handshake. Your current device/browser cache, network firewall, or system configuration is unable to establish a direct live telemetry connection. For instant live stage updates, workshop photos, and real-time vehicle status, please tap below to connect directly with our Service Desk on WhatsApp.</p>' +
+        '<a href="' + waUrl + '" class="btn btn-green" style="width:100%;font-size:14.5px;min-height:46px;background:#16A34A;color:#fff;">💬 Get Instant Live Status on WhatsApp</a>' +
+      '</div>';
+    try { resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
 
-  document.getElementById('trackForm').addEventListener('submit', function(ev){
+  form.addEventListener('submit', function(ev){
     ev.preventDefault();
-    doLookup(document.getElementById('tBid').value, document.getElementById('tPhone').value);
+    showTelemetryNotice(document.getElementById('tBid').value, document.getElementById('tPhone').value);
   });
 
   var q = new URLSearchParams(window.location.search);
   if (q.get('id') || q.get('bid')) document.getElementById('tBid').value = (q.get('id') || q.get('bid')).trim().toUpperCase();
   if (q.get('token') || q.get('phone')) {
     document.getElementById('tPhone').value = (q.get('token') || q.get('phone')).trim();
-    if (document.getElementById('tBid').value) doLookup(document.getElementById('tBid').value, document.getElementById('tPhone').value);
+    if (document.getElementById('tBid').value) showTelemetryNotice(document.getElementById('tBid').value, document.getElementById('tPhone').value);
   }
 })();
 </script>

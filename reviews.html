@@ -32,6 +32,23 @@
   .status-ok { display:block; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.4); color:#BBF7D0; }
   .status-err { display:block; background:rgba(239,68,68,.16); border:1px solid rgba(239,68,68,.4); color:#FECACA; }
   .status-info { display:block; background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.35); color:#BAE6FD; }
+
+/* All-Device Auto-Responsive Guard (Android, iPhone, iPad, Laptop, Desktop) */
+html, body { max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+img, video, iframe { max-width:100%; height:auto; }
+.btn, button, a, h1, h2, h3, p, td, th, li { overflow-wrap:break-word; word-wrap:break-word; }
+@media (max-width:480px) {
+  .container { padding:0 10px; }
+  .hero-h1 { font-size:19px !important; }
+  .nav-links { width:100%; justify-content:flex-start; }
+  .nav-links .btn { flex:1 1 auto; font-size:11.5px !important; padding:7px 8px !important; }
+  .grid-2, .grid-3, .grid-4, .hero-grid { grid-template-columns:1fr !important; }
+  .card { padding:13px; }
+}
+@media (min-width:481px) and (max-width:900px) {
+  .grid-3, .grid-4 { grid-template-columns:repeat(2,1fr) !important; }
+}
+
 </style>
 </head>
 <body>

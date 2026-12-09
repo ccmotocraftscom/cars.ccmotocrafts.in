@@ -18,6 +18,23 @@
   h2 { font-size:15.5px; color:#FDE68A; margin:14px 0 6px; }
   ul { margin-left:18px; font-size:13.5px; color:#CBD5E1; }
   li { margin-bottom:6px; }
+
+/* All-Device Auto-Responsive Guard (Android, iPhone, iPad, Laptop, Desktop) */
+html, body { max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+img, video, iframe { max-width:100%; height:auto; }
+.btn, button, a, h1, h2, h3, p, td, th, li { overflow-wrap:break-word; word-wrap:break-word; }
+@media (max-width:480px) {
+  .container { padding:0 10px; }
+  .hero-h1 { font-size:19px !important; }
+  .nav-links { width:100%; justify-content:flex-start; }
+  .nav-links .btn { flex:1 1 auto; font-size:11.5px !important; padding:7px 8px !important; }
+  .grid-2, .grid-3, .grid-4, .hero-grid { grid-template-columns:1fr !important; }
+  .card { padding:13px; }
+}
+@media (min-width:481px) and (max-width:900px) {
+  .grid-3, .grid-4 { grid-template-columns:repeat(2,1fr) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -82,6 +99,22 @@
       <li><strong>For Customer Complaints, Corporate Proposals &amp; Advertising Enquiries Only:</strong> info@ccmotocrafts.in</li>
     </ul>
   </div>
+
+  <div class="card" style="background:#0A101D;border-color:rgba(148,163,184,.28);">
+    <div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;margin-bottom:4px;">Government Registered MSME: UDYAM-TS-02-0387659 • Legal Fine Print</div>
+    <h2 style="font-size:13.5px;color:#E2E8F0;margin:0 0 8px;">Detailed Service, Cancellation &amp; Payment Terms</h2>
+    <ol style="margin-left:16px;font-size:11.5px;line-height:1.58;color:#94A3B8;">
+      <li style="margin-bottom:6px;"><strong style="color:#CBD5E1;">Post-Inspection / Post-Opening Cancellation &amp; Return Delivery Charges:</strong> Free pickup &amp; drop applies strictly to confirmed and completed service jobs. Once a vehicle is picked up, brought to the workshop, and opened/inspected for diagnosis, if the customer declines to proceed with the service and requests return delivery, nominal Inspection, Re-assembly &amp; Two-Way Conveyance charges apply and must be settled prior to return dispatch: Four-Wheelers (cars.ccmotocrafts.in): ₹500 (Hatchback &amp; Sedan) | ₹700 (SUV &amp; Luxury Cars).</li>
+      <li style="margin-bottom:6px;"><strong style="color:#CBD5E1;">Roadside Breakdown &amp; Towing Recovery Terms:</strong> For vehicles recovered via roadside breakdown assistance or flatbed towing, if the customer cancels the repair after recovery, diagnosis, or opening, Actual Towing/Recovery Charges + ₹500 Inspection &amp; Re-assembly Charge (minimum ₹1,200+ depending on distance) are payable prior to vehicle release.</li>
+      <li style="margin-bottom:6px;"><strong style="color:#CBD5E1;">Approval &amp; Transparent MRP Billing:</strong> No extra spare parts replacement or major work is carried out without prior customer approval via WhatsApp. Engine oils (Castrol/Mobil/Motul) and sealed OEM spare parts are billed strictly as per vehicle capacity, grade, and prevailing MRP.</li>
+      <li style="margin-bottom:6px;"><strong style="color:#CBD5E1;">Strict Payment &amp; Handover Policy (No Delivery Without Settlement):</strong> Full settlement of the final invoice (or applicable inspection/conveyance/towing charges in case of cancellation) is mandatory prior to vehicle handover or return drop.</li>
+      <li style="margin-bottom:6px;"><strong style="color:#CBD5E1;">Warranty &amp; Guarantee Limitations:</strong> The 30-day workmanship guarantee and 1-year engine overhaul warranty apply exclusively to fully billed jobs completed under CarS CareS Motocrafts, excluding wear-and-tear consumables, accidental damage, or unauthorized third-party tampering.</li>
+    </ol>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:11px;color:#64748B;">
+      Government Registered Udyam MSME Number: <strong style="color:#CBD5E1;">UDYAM-TS-02-0387659</strong> • Hyderabad Jurisdiction Only.
+    </div>
+  </div>
+
 </div>
 </body>
 </html>
